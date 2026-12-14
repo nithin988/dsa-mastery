@@ -97,34 +97,57 @@ SYS_TRACKS = [("track-1", "Foundations"), ("track-2", "Troubleshooting"), ("trac
 AMZ_SECTIONS = [("method", "6-step method"), ("weight", "Where the weight is"), ("cues", "Cue finder"), ("playbook", "Pattern playbook"), ("bank", "Question bank")]
 
 
+DSA_NAV = []  # [(file, title, phase)] filled by build.py before pages render
+
+LOGO_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor" class="lg-bg"/>'
+            '<path d="M6 17h4v-4h4V9h4" fill="none" stroke="var(--logo-fg,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<circle cx="18" cy="9" r="1.7" fill="#2dd4bf"/></svg>')
+
+
 def rail(section, root=""):
-    """Left section navigation (collapsed icons, expands on hover or focus). section: home | dsa | systems | plan."""
+    """Left navigation: brand, search, grouped tree. The current course shows its own sub-pages.
+    section: home | dsa | design | toolkit | systems | amazon | revise | plan."""
     def item(key, href, ic, label, ext=False):
         cur = ' aria-current="page"' if key == section else ""
         tgt = ' target="_blank" rel="noopener"' if ext else ""
-        return f'<a class="rail-i" href="{href}"{cur}{tgt} title="{label}">{icon(ic)}<span class="l">{label}</span></a>'
-    subs = ""
-    if section == "systems":
-        subs = '<div class="rail-sub">' + "".join(f'<a href="{root}systems.html#{a}">{html.escape(n)}</a>' for a, n in SYS_TRACKS) + "</div>"
-    asubs = ""
-    if section == "amazon":
-        asubs = '<div class="rail-sub">' + "".join(f'<a href="{root}amazon.html#{a}">{n}</a>' for a, n in AMZ_SECTIONS) + "</div>"
+        return f'<a class="rail-i" href="{href}"{cur}{tgt} title="{label}" data-s="{label.lower()}">{icon(ic)}<span class="l">{label}</span></a>'
+
+    def tree(key, href, ic, label, subs_html):
+        """Course row with a fold-out list of its pages. Open when it is the current section."""
+        is_cur = key == section
+        cur = ' aria-current="page"' if is_cur else ""
+        return (f'<div class="rail-tree{" open" if is_cur else ""}"><div class="rail-row"><a class="rail-i" href="{href}"{cur} title="{label}" data-s="{label.lower()}">{icon(ic)}<span class="l">{label}</span></a>'
+                f'<button class="rail-tog" type="button" aria-label="Show pages in {label}" aria-expanded="{"true" if is_cur else "false"}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'
+                f'<div class="rail-sub">{subs_html}</div></div>')
+
+    dsa_subs, last_phase = "", None
+    for f, t, ph in DSA_NAV:
+        if ph != last_phase:
+            dsa_subs += f'<span class="rail-ph">{html.escape(ph)}</span>'
+            last_phase = ph
+        num = f.split("_")[0]
+        dsa_subs += f'<a href="{root}topics/{f}.html" data-s="{html.escape(t.lower())}"><i>{num}</i>{html.escape(t)}</a>'
+    sys_subs = "".join(f'<a href="{root}systems.html#{a}" data-s="{html.escape(n.lower())}">{html.escape(n)}</a>' for a, n in SYS_TRACKS)
+    amz_subs = "".join(f'<a href="{root}amazon.html#{a}" data-s="{n.lower()}">{n}</a>' for a, n in AMZ_SECTIONS)
     return (
         '<nav class="rail" id="rail" aria-label="Sections">'
-        f'<a class="rail-i rail-logo" href="{root}index.html" title="Mastery home"><span class="logo" aria-hidden="true">M</span><span class="l"><b>Mastery</b></span></a>'
+        f'<a class="rail-brand" href="{root}index.html" title="Mastery home"><span class="logo" aria-hidden="true">{LOGO_SVG}</span><span class="l"><b>Mastery</b><small>Interview prep</small></span></a>'
+        f'<label class="rail-search">{icon("search")}<input id="rail-q" type="search" placeholder="Search topics" aria-label="Search the menu" autocomplete="off"></label>'
+        '<div class="rail-scroll">'
         '<div class="rail-g">Courses</div>'
         + item("home", root + "index.html", "home", "Home")
-        + item("dsa", root + "dsa.html", "code", "DSA Mastery")
+        + tree("dsa", root + "dsa.html", "code", "DSA Mastery", dsa_subs)
         + item("design", root + "design/index.html", "layers", "System design")
         + item("toolkit", root + "toolkit/index.html", "server", "Systems Mastery")
-        + item("systems", root + "systems.html", "list", "Reference library") + subs
+        + tree("systems", root + "systems.html", "list", "Systems reference", sys_subs)
         + '<div class="rail-g">Companies</div>'
-        + item("amazon", root + "amazon.html", "stairs", "Amazon") + asubs
+        + tree("amazon", root + "amazon.html", "stairs", "Amazon", amz_subs)
         + '<div class="rail-g">Tools</div>'
         + item("revise", root + "revise.html", "check", "Quick revision")
         + item("plan", root + "plan.html", "cal", "DSA study planner")
         + item("gh", "https://github.com/nithin988/dsa-mastery", "ext", "GitHub", True)
-        + '<button class="rail-i rail-pin" id="rail-pin" type="button" aria-pressed="false" title="Keep the menu open"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg><span class="l">Pin menu</span></button>'
+        + '<p class="rail-none" hidden>Nothing matches.</p></div>'
+        + '<button class="rail-i rail-pin" id="rail-pin" type="button" aria-pressed="false" title="Collapse or expand the menu"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg><span class="l">Collapse menu</span></button>'
         + "</nav><div class=\"rail-bd\" id=\"rail-bd\" hidden></div>"
     )
 

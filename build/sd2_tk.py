@@ -109,7 +109,7 @@ def render_landing():
              '<p class="sdnote">The earlier long modules are still available in the <a href="../systems.html">reference library</a>.</p></div>')
     desc = "Linux, Git, networking, debugging and operations, taught as a night shift at a small shop: fourteen chapters with real commands and interview questions."
     return PAGE.format(title="Be the engineer people call when things break", desc=html.escape(desc, quote=True), url=SITE_URL + "toolkit/", favicon=FAVICON, css=CSS + k.CSS + SITE_CSS,
-                       slug="index", rail_btn=sd2.rail_button(), **sd2._ctx_fields(), i_right=icon("right"), i_theme=icon("theme"), crumb="Course map",
+                       slug="index", rail_btn=sd2.rail_button(), **sd2._ctx_fields(), i_right=icon("right"), i_theme=icon("theme"), crumb="Overview",
                        nav="<h4>The course</h4>" + "".join(f'<a href="#"><b>{i + 1}</b>{html.escape(pt.split(". ", 1)[1])}</a>' for i, (pt, _pd, _r) in enumerate(PARTS)),
                        body=f'<div>{"".join(p)}</div><script>{done_js}</script>', js=JS, ic="{}")
 

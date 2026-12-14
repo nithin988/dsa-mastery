@@ -44,8 +44,8 @@ def topic_rows(qs):
 
 
 CSS_EXTRA = """
-.az-wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}
-.az h2{margin:38px 0 6px;font-size:22px;color:var(--fg)}
+.az-wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.az h2{scroll-margin-top:72px;margin:38px 0 6px;font-size:22px;color:var(--fg)}
 .az .sub{color:var(--mut);margin:0 0 14px;max-width:80ch}
 .az-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
 .az-step{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--sh)}
@@ -87,6 +87,7 @@ CSS_EXTRA = """
 .az .kp div{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 14px}
 .az .kp b{display:block;font-size:24px;color:var(--fg)}
 .az .kp span{color:var(--mut);font-size:13px}
+#qb{min-width:1060px}#qb td:nth-child(3){min-width:260px}#qb td:nth-child(4){min-width:200px}
 .az-cue td:first-child{width:24%;font-weight:600;color:var(--fg)}
 """
 
@@ -116,6 +117,7 @@ $$('#qb th.s').forEach(function(th){th.onclick=function(){var k=th.dataset.k,dir
  rows.sort(function(a,b){var x=a.dataset[k],y=b.dataset[k];if(num){x=+x;y=+y}return (x>y?1:x<y?-1:0)*dir*(k==='f3'?-1:1)});
  rows.forEach(function(r){tb.appendChild(r)})}});
 $('#f-cue').oninput=function(){var v=this.value.toLowerCase().trim();$$('#cue tbody tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0})};
+var pm=/[?&]p=([a-z_0-9]+)/.exec(location.search);if(pm&&$('#f-p option[value="'+pm[1]+'"]')){$('#f-p').value=pm[1];F.p=pm[1]}
 refresh();
 """
 
@@ -244,7 +246,7 @@ def render(qs):
     head = sitepages.head("Amazon interview sheet | DSA Mastery", desc, SITE_URL + "amazon.html", "Amazon interview sheet")
     head = head.replace("</style></head>", CSS_EXTRA + "</style></head>")
     return (head + f'\n<body class="has-rail">\n<a class="skip" href="#content">Skip to content</a>\n{rail("amazon")}\n'
-            + sitepages.topbar("AMZ", "Amazon sheet", "amazon.html", f'<a class="btn" href="dsa.html">{icon("code")}<span class="t-long">DSA Mastery</span></a>')
+            + sitepages.topbar("AMZ", "Amazon sheet", "amazon.html", f'<a class="btn" href="dsa.html">{icon("code")}<span class="t-long">DSA Mastery</span></a>', [("Home", "index.html"), ("Companies", None), ("Amazon", None)])
             + body + sitepages.scripts("[]", "", PAGE_JS) + "\n</body></html>\n")
 
 

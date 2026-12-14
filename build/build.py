@@ -8,7 +8,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from lib import render_topic, CSS, ICONS, icon, FAVICON, SITE_URL, rail, rail_button  # noqa: E402
+from lib import render_topic, CSS, ICONS, icon, FAVICON, SITE_URL, rail, rail_button, LOGO_SVG  # noqa: E402
 from lib_sys import render_module, walk_cmds  # noqa: E402
 import sitepages  # noqa: E402
 import revise  # noqa: E402
@@ -219,8 +219,8 @@ def dsa_html():
 <body class="has-rail">
 <a class="skip" href="#content">Skip to content</a>
 {rail("dsa")}
-<header class="bar"><div class="bar-in">{rail_button()}<a class="brand" href="dsa.html" aria-label="DSA Mastery home"><span class="logo" aria-hidden="true">DSA</span><b>DSA <span>Mastery</span></b></a>
-<span style="margin-right:auto"></span>
+<header class="bar"><div class="bar-in">{rail_button()}<a class="brand" href="index.html" aria-label="Mastery home"><span class="logo" aria-hidden="true">{LOGO_SVG}</span><b>Mastery</b></a>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>{icon("right")}<span class="cur">DSA Mastery</span></nav><span style="margin-right:auto"></span>
 <a class="btn" href="plan.html">{icon("cal")}<span class="t-long">Planner</span></a>
 <a class="btn" href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">{icon("ext")}<span class="t-long">GitHub</span></a>
 <button class="btn" data-share>{icon("share")}<span class="t-long">Share</span></button>
@@ -319,13 +319,15 @@ def build_systems():
     print("built revise.html")
     # hub
     dsa_live = [(f, t, b, topic) for f, t, b, topic in CATALOG if topic]
-    dsa = {"topics": len(dsa_live), "problems": len({lc for *_x, tp in dsa_live for p in tp["patterns"] for (lc, *_r) in p["problems"]}), "catalog": catalog_json()}
+    dsa = {"topics": len(dsa_live), "problems": len({lc for *_x, tp in dsa_live for p in tp["patterns"] for (lc, *_r) in p["problems"]}), "catalog": catalog_json(), "phases": PHASES}
     sysc = {"live": len(live), "total": len(rows), "labs": stats["labs"], "catalog": cat}
     write(os.path.join(ROOT, "index.html"), sitepages.hub_html(dsa, sysc))
     print("built index.html (hub)")
 
 
 def main():
+    import lib
+    lib.DSA_NAV[:] = [(f, t, phase_of(int(f.split('_')[0]))) for f, t, _b, topic in CATALOG if topic]
     built = [(f, t, topic) for f, t, _b, topic in CATALOG if topic]
     for k, (f, t, topic) in enumerate(built):
         topic["prev"] = (built[k - 1][0], built[k - 1][1]) if k else None

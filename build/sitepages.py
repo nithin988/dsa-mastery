@@ -2,7 +2,7 @@
 import html
 import json
 
-from lib import CSS, ICONS, FAVICON, SITE_URL, icon, rail, rail_button
+from lib import CSS, ICONS, FAVICON, SITE_URL, LOGO_SVG, icon, rail, rail_button
 from syscatalog import TRACKS
 
 HERE_JS = {}
@@ -25,9 +25,25 @@ def head(title, desc, url, og_title=None):
 <style>{CSS}</style></head>"""
 
 
-def topbar(brand_logo, brand_name, section_href, extra=""):
-    return (f'<header class="bar"><div class="bar-in">{rail_button()}<a class="brand" href="{section_href}" aria-label="{brand_name} home"><span class="logo" aria-hidden="true">{brand_logo}</span>'
-            f'<b>{brand_name}</b></a><span style="margin-right:auto"></span>{extra}'
+def crumbs_html(items):
+    """items: [(label, href or None)]; the last one is the current page."""
+    out = []
+    for k, (label, href) in enumerate(items):
+        if k:
+            out.append(icon("right"))
+        if k == len(items) - 1:
+            out.append(f'<span class="cur">{html.escape(label)}</span>')
+        elif href:
+            out.append(f'<a href="{href}">{html.escape(label)}</a>')
+        else:
+            out.append(f"<span>{html.escape(label)}</span>")
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + "".join(out) + "</nav>"
+
+
+def topbar(brand_logo, brand_name, section_href, extra="", crumbs=None):
+    mid = crumbs_html(crumbs) if crumbs else ""
+    return (f'<header class="bar"><div class="bar-in">{rail_button()}<a class="brand" href="index.html" aria-label="Mastery home"><span class="logo" aria-hidden="true">{LOGO_SVG}</span>'
+            f'<b>Mastery</b></a>{mid}<span style="margin-right:auto"></span>{extra}'
             f'<button class="btn" data-share>{icon("share")}<span class="t-long">Share</span></button>'
             f'<button id="b-theme" class="iconbtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">{icon("theme")}</button></div></header>')
 
@@ -37,20 +53,34 @@ def scripts(catalog_json, extra_catalogs="", js="", body_js=""):
             f'<script>(function(){{var IC={json.dumps(ICONS, separators=(",", ":"))};\n{js}\n{_read("rail.js")}\n}})();</script>')
 
 
+def finder_data():
+    """Pattern cues for the home page 'find the pattern' box (name, cues, decide, template, complexity, links)."""
+    from amazon_data import build as amz_build
+    from amazon_patterns import P, TOPICS
+    n = {}
+    for q in amz_build():
+        n[q["pattern"]] = n.get(q["pattern"], 0) + 1
+    rows = [dict(k=k, name=p["name"], cues=p["cues"], decide=p["decide"], tpl=p["approach"], cx=p["cx"], f=TOPICS[p["topic"]][0], tn=TOPICS[p["topic"]][1], n=n.get(k, 0))
+            for k, p in P.items() if n.get(k)]
+    return json.dumps(rows, separators=(",", ":"))
+
+
 def hub_html(dsa, sysc):
     """dsa and sysc: dicts with counts and catalog json."""
     desc = "Free, practical study courses for engineers: data structures and algorithms, and Linux, Git, troubleshooting and system design. Works offline."
     live = sysc["live"]
-    def card(href, ic, title, lead, bullets, stats, cta, pid):
+    def card(href, ic, title, lead, bullets, stats, cta, pid, extra=""):
         li = "".join(f"<li>{html.escape(b)}</li>" for b in bullets)
         st = "".join(f'<span class="stat"><b>{n}</b> {html.escape(l)}</span>' for n, l in stats)
         return (f'<article class="ccard" data-course="{pid}"><div class="tcard-h"><span class="no">{icon(ic)}</span><h2>{html.escape(title)}</h2><span class="st" id="st-{pid}">Not started</span></div>'
-                f'<div class="tcard-b"><p>{html.escape(lead)}</p><ul class="ticks">{li}</ul><div class="stats" style="margin:0">{st}</div>'
+                f'<div class="tcard-b"><p>{html.escape(lead)}</p>{extra}<ul class="ticks">{li}</ul><div class="stats" style="margin:0">{st}</div>'
                 f'<div><div class="meter" aria-hidden="true"><i id="m-{pid}"></i></div><div class="meta" style="margin-top:6px"><span id="t-{pid}">Not started</span></div></div>'
                 f'<div class="act"><a class="btn pri lg" id="open-{pid}" href="{href}"><span>{cta}</span>{icon("arr-r")}</a><a class="btn lg" id="cont-{pid}" href="#" hidden><span>Continue</span>{icon("arr-r")}</a></div></div></article>')
+    road = '<ol class="road" aria-label="Learning path">' + "".join(
+        f'<li><b>{html.escape(n)}</b><span>Topics {lo:02d} to {hi:02d}</span></li>' for n, lo, hi in dsa["phases"]) + "</ol>"
     c1 = card("dsa.html", "code", "DSA Mastery", "Pattern-based data structures and algorithms for coding interviews. Intuition, animations, Java and Python code, and ladders of LeetCode problems.",
               ["Arrays to dynamic programming in 19 topics", "Step-by-step animations of every pattern", "Study planner that fits your weeks"],
-              [(dsa["topics"], "topics"), (dsa["problems"], "problems")], "Open DSA Mastery", "dsa")
+              [(dsa["topics"], "topics"), (dsa["problems"], "problems")], "Open DSA Mastery", "dsa", extra=road)
     c2 = card("toolkit/index.html", "server", "Systems Mastery", "Linux, Git, networking and debugging, taught as a night shift at a small shop: fourteen chapters that each start with something that broke, with real commands, real output and the interview questions on the same page.",
               ["Fourteen chapters in five parts, one story", "Real commands, real recorded output", "Runbooks, SLOs and real outage case files"],
               [(f"{live} of {sysc['total']}", "modules ready"), (sysc["labs"], "labs")], "Open Systems Mastery", "sys")
@@ -70,19 +100,19 @@ def hub_html(dsa, sysc):
 <body class="has-rail" data-hub="1">
 <a class="skip" href="#content">Skip to content</a>
 {rail("home")}
-{topbar("M", "Mastery", "index.html", f'<a class="btn" href="plan.html">{icon("cal")}<span class="t-long">DSA planner</span></a><a class="btn" href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">{icon("ext")}<span class="t-long">GitHub</span></a>')}
+{topbar("M", "Mastery", "index.html", f'<a class="btn" href="plan.html">{icon("cal")}<span class="t-long">DSA planner</span></a><a class="btn" href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">{icon("ext")}<span class="t-long">GitHub</span></a>', [("Home", None)])}
 <main id="content" class="home">
-<section class="hero" style="margin-bottom:20px"><div class="eyebrow"><span class="tag">Free and open</span>Works offline</div>
-<h1>Learn what engineering interviews and real jobs ask for</h1>
-<p class="lead">Three courses, built the same careful way: plain explanations first, then animations, real commands and code you can run, then practice. Pick where to start. Your progress is saved in your browser only.</p></section>
+<section class="finder-hero"><h1>Recognise the pattern, then solve it.</h1>
+<p class="lead">Describe an interview question in your own words. Mastery names the pattern behind it and shows the template to write.</p>
+<form class="finder" id="finder" role="search"><label class="f-in">{icon("search")}<input id="f-q" type="text" placeholder="Longest substring without repeating characters" autocomplete="off" aria-label="Describe the interview question"></label><button class="btn pri lg" type="submit">Find the pattern</button></form>
+<div class="f-ex" id="f-ex"><span>Try</span></div>
+<div class="f-out" id="f-out" aria-live="polite"></div>
+<p class="f-foot">Matches {dsa["topics"]} DSA topics and the 40 patterns behind Amazon's {dsa.get("amz", 400)} most reported questions. It runs in your browser and works offline.</p></section>
+<div class="sec-h"><h2>Courses</h2><span>Progress is saved in this browser only.</span></div>
 <div class="courses">{c1}{c3}{c2}{c4}</div>
-<section class="how" aria-label="How the courses work">
-<div><b><span class="no">1</span>Understand</b>A mental model in plain words, with an everyday analogy, before any jargon.</div>
-<div><b><span class="no">2</span>See and try</b>Animations to watch it work, and labs or code you run yourself.</div>
-<div><b><span class="no">3</span>Be interview ready</b>Real questions, traps, and checklists from the way these topics are actually tested.</div></section>
 </main>
 <footer class="site-foot"><span>Mastery: free, open study sheets. Progress is saved in your browser only. <a href="https://github.com/nithin988/dsa-mastery/blob/main/ROADMAP.md">Roadmap</a></span><span><a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
-{scripts("[]", f"window.HUB_DSA={dsa['catalog']};window.HUB_SYS={sysc['catalog']};", hub_js)}
+{scripts("[]", f"window.HUB_DSA={dsa['catalog']};window.HUB_SYS={sysc['catalog']};window.HUB_PAT={finder_data()};", hub_js)}
 </body></html>
 """)
 
@@ -122,7 +152,7 @@ def systems_html(rows, catalog_json, stats):
 <body class="has-rail" data-store="sys-progress" data-last="sys-last" data-dir="systems/" data-word="done" data-unit="steps" data-noun="modules">
 <a class="skip" href="#content">Skip to content</a>
 {rail("systems")}
-{topbar("SYS", "Systems <span>Mastery</span>", "systems.html")}
+{topbar("SYS", "Systems Mastery", "systems.html", "", [("Home", "index.html"), ("Reference library", None)])}
 <main id="content" class="home">
 <section class="home-hero">
 <div class="hero"><div class="eyebrow"><span class="tag">Course 2</span>Linux, Git, troubleshooting, system design</div>

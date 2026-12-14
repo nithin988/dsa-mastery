@@ -21,3 +21,24 @@ function share(btn){var url=location.href.split('#')[0],lab=$('span',btn);
  if(navigator.share){navigator.share({title:'Mastery',text:'Free study courses for engineers: DSA, Linux, Git, troubleshooting and system design.',url:url}).catch(function(){})}
  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){})}}
 $$('[data-share]').forEach(function(b){b.onclick=function(){share(b)}});
+
+/* "Find the pattern": scores the typed question against each pattern's cue words and phrases (offline, no network) */
+(function(){var P=window.HUB_PAT||[],inp=document.getElementById('f-q');if(!inp)return;
+ var STOP='the,an,of,in,on,to,for,and,or,with,that,this,from,into,by,is,are,be,as,at,it,its,you,your,how,what,given,return,write,function,program,problem,question,want,can,there,which,their,them,than,then,also,using,use,where,when'.split(',');
+ function stem(w){return w.length>4?w.replace(/(ing|ed|es|s)$/,''):w}
+ function words(t){return (t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(function(w){return w.length>2&&STOP.indexOf(w)<0})}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ P.forEach(function(p){p.set={};words(p.cues+' '+p.name).forEach(function(w){p.set[stem(w)]=1});p.phr=p.cues.split(';').map(function(x){return x.trim().toLowerCase()}).filter(Boolean)});
+ function score(q){var low=q.toLowerCase(),orig={};words(q).forEach(function(w){orig[stem(w)]=w});var ks=Object.keys(orig);
+  return P.map(function(p){var hit=ks.filter(function(k){return p.set[k]}),s=hit.length;
+   p.phr.forEach(function(ph){if(ph.length>3&&low.indexOf(ph)>-1)s+=4;else{var pt=words(ph).map(stem);if(pt.length>1&&pt.every(function(w){return orig[w]}))s+=2}});
+   return{p:p,s:s,hit:hit.map(function(k){return orig[k]})}}).filter(function(r){return r.s>0}).sort(function(a,b){return b.s-a.s||b.p.n-a.p.n}).slice(0,3)}
+ function render(q){var out=document.getElementById('f-out');if(!q.trim()){out.innerHTML='';return}
+  var r=score(q);if(!r.length){out.innerHTML='<p class="f-none">No pattern stands out yet. Say what the question asks for (sorted, shortest, all combinations, k-th, prerequisites) or give the constraints.</p>';return}
+  out.innerHTML=r.map(function(x,i){var p=x.p;return '<article class="f-card'+(i?'':' top')+'"><header><h3>'+esc(p.name)+'</h3>'+(x.hit.length?'<span class="f-why">'+x.hit.slice(0,5).map(function(w){return '<mark>'+esc(w)+'</mark>'}).join(' ')+'</span>':'')+'</header><p class="f-dec">'+esc(p.decide)+'</p>'+(i?'':'<dl><dt>Template</dt><dd>'+esc(p.tpl)+'</dd><dt>Say out loud</dt><dd>'+esc(p.cx)+'</dd></dl>')+'<footer><a href="topics/'+p.f+'.html">Learn it in '+esc(p.tn)+'</a><a href="amazon.html?p='+p.k+'#bank">'+p.n+' Amazon questions</a></footer></article>'}).join('')}
+ var EX=['Find two numbers in a sorted array that add up to a target','Shortest path from the top-left to the bottom-right of a grid','Number of ways to climb n stairs','Return all subsets of a list','K largest elements in a stream','Order the courses given their prerequisites','Longest substring without repeating characters'],ex=document.getElementById('f-ex');
+ EX.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){inp.value=t;render(t)};ex.appendChild(b)});
+ document.getElementById('finder').onsubmit=function(e){e.preventDefault();render(inp.value)};
+ inp.addEventListener('input',function(){render(inp.value)});
+ inp.value=EX[0];render(EX[0]);
+})();

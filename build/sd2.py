@@ -127,7 +127,7 @@ PAGE = """<!DOCTYPE html>
 <a class="skip" href="#content">Skip to content</a>
 {rail}
 <header class="bar"><div class="bar-in">{rail_btn}<a class="brand" href="index.html" aria-label="{aria}"><span class="logo" aria-hidden="true">{logo}</span><b>{brand}</b></a>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Course map</a>{i_right}<span class="cur">{crumb}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a>{i_right}<a href="index.html">{site}</a>{i_right}<span class="cur">{crumb}</span></nav>
 <span style="margin-left:auto"></span><button id="b-theme" class="iconbtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">{i_theme}</button></div></header>
 <div class="sdw"><nav class="sdnav" aria-label="On this page"><h4>On this page</h4>{nav}<label class="done"><input type="checkbox" id="sd-done"> I finished this page</label></nav>
 <main id="content" class="sdmain">{body}</main></div>
@@ -144,6 +144,8 @@ var links=[].slice.call(document.querySelectorAll('.sdnav a'));var secs=links.ma
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(function(s){io.observe(s)})}
 var tb=document.getElementById('b-theme');if(tb){var R=document.documentElement;var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t)R.setAttribute('data-theme',t);tb.onclick=function(){var n=R.getAttribute('data-theme')==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}}}
 """
+
+JS += "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rail.js"), encoding="utf-8").read()
 
 
 def _mod_of(mid):
@@ -351,7 +353,7 @@ def render_landing(course):
     body = "".join(parts)
     desc = "System design explained as one story: a small shop grows from one server to millions of customers. Nine chapters, ten interview problems, real experiments."
     return PAGE.format(title="How real products are built", desc=html.escape(desc, quote=True), url=SITE_URL + "design/", favicon=FAVICON, css=CSS + sd2kit.CSS + SITE_CSS,
-                       slug="index", rail_btn=rail_button(), **_ctx_fields(), i_right=icon("right"), i_theme=icon("theme"), crumb="Course map",
+                       slug="index", rail_btn=rail_button(), **_ctx_fields(), i_right=icon("right"), i_theme=icon("theme"), crumb="Overview",
                        nav='<h4>The course</h4><a href="#"><b>1</b>Part 1: the story</a><a href="#"><b>2</b>Part 2: problems</a><a href="#"><b>3</b>Part 3: playbook</a>',
                        body=f'<div class="sdmain-wrap">{body}</div><script>{done_js}</script>', js=JS, ic="{}")
 
