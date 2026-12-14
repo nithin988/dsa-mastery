@@ -59,6 +59,11 @@ def hub_html(dsa, sysc):
           f'<ul class="ticks"><li>Nine chapters, each starts with something that broke</li><li>Ten interview problems: URL shortener to booking and payments</li><li>What top companies are reported to ask, and how to answer</li></ul>'
           f'<div class="stats" style="margin:0"><span class="stat"><b>9</b> chapters</span><span class="stat"><b>10</b> problems</span><span class="stat"><b>1</b> playbook</span></div>'
           f'<div class="act"><a class="btn pri lg" href="design/index.html"><span>Open System Design</span>{icon("arr-r")}</a></div></div></article>')
+    c4 = (f'<article class="ccard" data-course="co"><div class="tcard-h"><span class="no">{icon("stairs")}</span><h2>Company sheets</h2><span class="st">New</span></div>'
+          f'<div class="tcard-b"><p>Prepare for a specific company: the questions candidates report most, grouped by the pattern that solves them, with how to spot each one.</p>'
+          f'<ul class="ticks"><li>Amazon: 400 recent questions, 40 patterns</li><li>Cue finder: what the question says, what to use</li><li>Input and output checklist for every pattern</li></ul>'
+          f'<div class="stats" style="margin:0"><span class="stat"><b>400</b> questions</span><span class="stat"><b>40</b> patterns</span><span class="stat"><b>1</b> company</span></div>'
+          f'<div class="act"><a class="btn pri lg" href="amazon.html"><span>Open Amazon sheet</span>{icon("arr-r")}</a></div></div></article>')
     hub_js = _read("hub.js")
     return (head("Mastery: free study courses for engineers", desc, SITE_URL)
             + f"""
@@ -70,7 +75,7 @@ def hub_html(dsa, sysc):
 <section class="hero" style="margin-bottom:20px"><div class="eyebrow"><span class="tag">Free and open</span>Works offline</div>
 <h1>Learn what engineering interviews and real jobs ask for</h1>
 <p class="lead">Three courses, built the same careful way: plain explanations first, then animations, real commands and code you can run, then practice. Pick where to start. Your progress is saved in your browser only.</p></section>
-<div class="courses">{c3}{c1}{c2}</div>
+<div class="courses">{c1}{c3}{c2}{c4}</div>
 <section class="how" aria-label="How the courses work">
 <div><b><span class="no">1</span>Understand</b>A mental model in plain words, with an everyday analogy, before any jargon.</div>
 <div><b><span class="no">2</span>See and try</b>Animations to watch it work, and labs or code you run yourself.</div>

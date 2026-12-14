@@ -233,7 +233,7 @@ def dsa_html():
 <div class="cta"><a id="cta-start" class="btn pri lg" href="topics/{first}.html"><span>Start with topic 01</span>{icon("arr-r")}</a>
 <a id="cta-continue" class="btn lg" href="#" hidden><span>Continue</span>{icon("arr-r")}</a>
 <a class="btn lg" href="plan.html">{icon("cal")}<span>Plan my study</span></a>
-<button class="btn lg" data-share>{icon("share")}<span>Share with friends</span></button></div></div>
+</div></div>
 <div class="kpis"><div class="kpi"><b>{len(live)}</b><span>topics in {len(PHASES)} phases</span></div><div class="kpi"><b>{n_pat}</b><span>patterns and chapters</span></div>
 <div class="kpi"><b>{n_sim}</b><span>step-by-step animations</span></div><div class="kpi"><b>{n_lc}</b><span>LeetCode problems</span></div>
 <div class="kpi wide"><span>Your progress</span><b id="k-pct">0%</b><div class="meter" id="k-meter" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="k-bar"></i></div>
@@ -350,6 +350,10 @@ def main():
         print("built toolkit/" + slug)
     write(os.path.join(ROOT, "plan.html"), plan_html())
     print("built plan.html")
+    import amazon  # noqa: E402
+    page, _qs = amazon.build_page()
+    write(os.path.join(ROOT, "amazon.html"), page)
+    print("built amazon.html (%d questions)" % len(_qs))
 
 
 if __name__ == "__main__":

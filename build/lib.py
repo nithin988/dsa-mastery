@@ -94,6 +94,9 @@ SITE_URL = "https://nithin988.github.io/dsa-mastery/"
 SYS_TRACKS = [("track-1", "Foundations"), ("track-2", "Troubleshooting"), ("track-3", "System design: building blocks"), ("track-4", "System design: worked problems"), ("track-5", "Real systems and interviews"), ("track-6", "Extensions")]
 
 
+AMZ_SECTIONS = [("method", "6-step method"), ("weight", "Where the weight is"), ("cues", "Cue finder"), ("playbook", "Pattern playbook"), ("bank", "Question bank")]
+
+
 def rail(section, root=""):
     """Left section navigation (collapsed icons, expands on hover or focus). section: home | dsa | systems | plan."""
     def item(key, href, ic, label, ext=False):
@@ -103,6 +106,9 @@ def rail(section, root=""):
     subs = ""
     if section == "systems":
         subs = '<div class="rail-sub">' + "".join(f'<a href="{root}systems.html#{a}">{html.escape(n)}</a>' for a, n in SYS_TRACKS) + "</div>"
+    asubs = ""
+    if section == "amazon":
+        asubs = '<div class="rail-sub">' + "".join(f'<a href="{root}amazon.html#{a}">{n}</a>' for a, n in AMZ_SECTIONS) + "</div>"
     return (
         '<nav class="rail" id="rail" aria-label="Sections">'
         f'<a class="rail-i rail-logo" href="{root}index.html" title="Mastery home"><span class="logo" aria-hidden="true">M</span><span class="l"><b>Mastery</b></span></a>'
@@ -112,6 +118,8 @@ def rail(section, root=""):
         + item("design", root + "design/index.html", "layers", "System design")
         + item("toolkit", root + "toolkit/index.html", "server", "Systems Mastery")
         + item("systems", root + "systems.html", "list", "Reference library") + subs
+        + '<div class="rail-g">Companies</div>'
+        + item("amazon", root + "amazon.html", "stairs", "Amazon") + asubs
         + '<div class="rail-g">Tools</div>'
         + item("revise", root + "revise.html", "check", "Quick revision")
         + item("plan", root + "plan.html", "cal", "DSA study planner")
