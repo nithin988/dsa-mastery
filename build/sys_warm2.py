@@ -1,4 +1,4 @@
-"""Systems Mastery S27: design warm-ups (deep version: URL shortener, IDs, key-value store, pastebin, rate limiter, presenting)."""
+"""Dry Run Systems S27: design warm-ups (deep version: URL shortener, IDs, key-value store, pastebin, rate limiter, presenting)."""
 from sys_warm2_a import LESSONS_A
 from sys_warm2_b import LESSONS_B, TAIL
 from sys_design_warmups import MODULE as OLD

@@ -11,12 +11,12 @@ CHAPTERS = [
     ("06-queues", "Do not make people wait", "Signup sends email and resizes photos, and takes four seconds.", "ch06_queues"),
     ("07-failure", "When things fail", "A timeout that charges the card twice.", "ch07_failure"),
     ("08-reliability", "Keep it up", "A bad release at 3 p.m. and a dead server at 3 a.m.", "ch08_reliability"),
-    ("09-security", "Keep it safe", "A guessable id shows one customer another customer's invoice.", "ch09_security"),
+    ("09-security", "Keep it safe", "A guessable id shows one customer another customer’s invoice.", "ch09_security"),
 ]
 
 PROBLEMS = [
     ("url-shortener", "Design a URL shortener", "Turn a long link into a short one and redirect a million clicks.", "p01_url_shortener"),
-    ("rate-limiter", "Design a rate limiter", "Stop one client from using everyone's capacity.", "p02_rate_limiter"),
+    ("rate-limiter", "Design a rate limiter", "Stop one client from using everyone’s capacity.", "p02_rate_limiter"),
     ("news-feed", "Design a news feed", "Show each person the latest posts from the people they follow.", "p03_news_feed"),
     ("chat", "Design a chat system", "Deliver messages in order, even when phones go offline.", "p04_chat"),
     ("video-streaming", "Design video streaming", "Play a video smoothly on any connection, anywhere.", "p05_video_streaming"),

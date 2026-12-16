@@ -1,4 +1,4 @@
-"""Systems Mastery S04: Linux system internals."""
+"""Dry Run Systems S04: Linux system internals."""
 import sysviz as v
 
 KERNEL_VIZ = v.figure(

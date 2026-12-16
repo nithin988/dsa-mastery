@@ -1,4 +1,4 @@
-"""Systems Mastery S09: the debugging method."""
+"""Dry Run Systems S09: the debugging method."""
 import sysviz as v
 
 FIRST5_VIZ = v.figure(

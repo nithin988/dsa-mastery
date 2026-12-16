@@ -1,4 +1,4 @@
-"""Systems Mastery S13: reliability practice (SLIs, SLOs, error budgets, burn-rate alerts, incident metrics), deterministic simulations."""
+"""Dry Run Systems S13: reliability practice (SLIs, SLOs, error budgets, burn-rate alerts, incident metrics), deterministic simulations."""
 
 LESSONS = [
     dict(
@@ -172,7 +172,7 @@ MODULE = dict(
     labs=[],
     cases=[],
     cheat=[["SLI", "a ratio of good events to all events, measured from the user's view"], ["SLO", "the target for an SLI over a window"], ["error budget", "1 - SLO: what you may spend; policy when it is spent"], ["SLA", "a customer contract, looser than the SLO"], ["burn rate", "error ratio divided by allowed error ratio"], ["two windows", "long to be sure, short to be current"], ["page vs ticket", "fast burn pages, slow burn tickets"], ["incident phases", "detect, acknowledge, mitigate, resolve, postmortem"], ["blameless postmortem", "system and process causes, owned follow-ups"]],
-    interview_intro="Reference module behind the Systems Mastery chapter on reliability practice.",
+    interview_intro="Reference module behind the Dry Run Systems chapter on reliability practice.",
     interview=[],
     selftest=[("What is an error budget?", "One minus the SLO.")],
     recall=[["SLO", "target over a window"]],

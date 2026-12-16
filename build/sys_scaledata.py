@@ -1,4 +1,4 @@
-"""Systems Mastery S19: scaling data (real PostgreSQL replication, partitioning, sharding, NoSQL)."""
+"""Dry Run Systems S19: scaling data (real PostgreSQL replication, partitioning, sharding, NoSQL)."""
 from sys_scaledata_a import LESSONS_A
 from sys_scaledata_b import LESSONS_B
 

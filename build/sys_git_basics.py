@@ -1,4 +1,4 @@
-"""Systems Mastery S05: Git fundamentals."""
+"""Dry Run Systems S05: Git fundamentals."""
 import sysviz as v
 
 AREAS_VIZ = v.figure(

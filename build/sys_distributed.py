@@ -1,4 +1,4 @@
-"""Systems Mastery S18: distributed systems essentials."""
+"""Dry Run Systems S18: distributed systems essentials."""
 import sysviz as v
 
 FALLACY_VIZ = v.figure(

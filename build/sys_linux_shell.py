@@ -1,4 +1,4 @@
-"""Systems Mastery S02: Linux shell fluency."""
+"""Dry Run Systems S02: Linux shell fluency."""
 import sysviz as v
 
 URL_WS = "https://nithin988.github.io/dsa-mastery/systems/labs/linux/workshop.sh"

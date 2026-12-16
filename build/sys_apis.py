@@ -1,4 +1,4 @@
-"""Systems Mastery S23: APIs and contracts (deep version, a real teaching API called with curl)."""
+"""Dry Run Systems S23: APIs and contracts (deep version, a real teaching API called with curl)."""
 from sys_apis_a import LESSONS_A
 from sys_apis_b import LESSONS_B, TAIL
 

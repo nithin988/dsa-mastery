@@ -1,4 +1,4 @@
-"""Systems Mastery S25: security for system design (real hashing, JWT, OpenSSL TLS and mTLS, injection, secrets)."""
+"""Dry Run Systems S25: security for system design (real hashing, JWT, OpenSSL TLS and mTLS, injection, secrets)."""
 from sys_sec_a import LESSONS_A
 from sys_sec_b import LESSONS_B, TAIL
 from sys_architecture import MODULE as OLD

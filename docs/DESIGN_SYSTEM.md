@@ -1,4 +1,4 @@
-# DSA Mastery design system
+# Dry Run DSA design system
 
 The look of every page comes from **one stylesheet**, `build/style.css`. Its tokens and components follow the
 Kimaru Platform design system (`docs/DESIGN_SYSTEM.md` in the master-demo codebase), adapted for a long-form

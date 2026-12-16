@@ -1,4 +1,4 @@
-"""Systems Mastery S18: relational databases (deep version, real PostgreSQL)."""
+"""Dry Run Systems S18: relational databases (deep version, real PostgreSQL)."""
 from sys_postgres_a import LESSONS_A
 from sys_postgres_b import LESSONS_B
 

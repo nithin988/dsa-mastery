@@ -1,4 +1,4 @@
-"""Systems Mastery S07: networking for engineers (deep version: flows, real traces, worked interview scenarios)."""
+"""Dry Run Systems S07: networking for engineers (deep version: flows, real traces, worked interview scenarios)."""
 import sysviz as v
 
 URL_FLOW = v.seq(

@@ -178,7 +178,7 @@ function topicList(){return DATA.map(function(t){return t.num+' '+t.title+' ('+t
 function progressLine(){var p=allProgress(),o=[];DATA.forEach(function(t){var n=0;Object.keys(p).forEach(function(k){if(k.indexOf(t.id+'-')===0)n++});if(n)o.push(t.num+': '+n+'/'+distinct(t))});return o.length?o.join(', '):'nothing ticked yet'}
 function systemPrompt(){
   var st=plan&&!plan.error?plan.stats:null;
-  return ['You are the plan coach inside DSA Mastery, a free site of pattern-based data structures and algorithms study sheets for interview preparation. You are talking with one learner who is building a study plan. Be warm, direct and practical. Keep answers short: 2 to 6 sentences or a compact list. Plain text only: simple "-" lists, no headings, no tables, no emojis.',
+  return ['You are the plan coach inside Dry Run DSA, a free site of pattern-based data structures and algorithms study sheets for interview preparation. You are talking with one learner who is building a study plan. Be warm, direct and practical. Keep answers short: 2 to 6 sentences or a compact list. Plain text only: simple "-" lists, no headings, no tables, no emojis.',
    '',
    'How it works: the app calculates the schedule itself from the learner settings. You never calculate dates or total hours; the app shows the exact numbers right after your reply. Your job is to understand the learner (time available, level, deadline, target companies, weak areas), recommend what to include, and change settings when asked or when it clearly helps.',
    '',

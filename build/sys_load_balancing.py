@@ -1,4 +1,4 @@
-"""Systems Mastery S16: load balancers, proxies and gateways (deep version, real nginx and HAProxy)."""
+"""Dry Run Systems S16: load balancers, proxies and gateways (deep version, real nginx and HAProxy)."""
 import sysviz as v
 
 RIG = r'''mkdir -p ~/lb/t && cd ~/lb && cat > backend.py <<'EOF'

@@ -1,4 +1,4 @@
-"""Systems Mastery S20: designing for reliability."""
+"""Dry Run Systems S20: designing for reliability."""
 import sysviz as v
 
 DOMAINS_VIZ = v.figure(

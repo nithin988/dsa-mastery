@@ -1,4 +1,4 @@
-"""Systems Mastery (the engineering toolkit) rebuilt in the same story format as System Design: 14 chapters in five parts.
+"""Dry Run Systems (the engineering toolkit) rebuilt in the same story format as System Design: 14 chapters in five parts.
 
 Chapter content lives in build/sd2_tk_content/*.py and is picked from the verified reference modules, exactly like the System Design pages."""
 import html
@@ -87,9 +87,9 @@ def render_cases(c, prev, nxt):
 # ----------------------------------------------------------------------------- landing
 def render_landing():
     done_js = "var s={};try{s=JSON.parse(localStorage.getItem('sd2-done')||'{}')}catch(e){}[].forEach.call(document.querySelectorAll('[data-slug]'),function(n){if(s[n.dataset.slug]){var t=n.querySelector('.pill');if(t){t.textContent='Done';t.classList.add('tick-ok')}}});"
-    p = ['<header class="sdhero"><div class="eyebrow"><span class="tag">Systems Mastery</span>Fourteen chapters, one night shift</div>'
+    p = ['<header class="sdhero"><div class="eyebrow"><span class="tag">Dry Run Systems</span>Fourteen chapters, one night shift</div>'
          '<h1>Be the engineer people call when things break</h1><p class="lead">You have just joined ShopKart as its first engineer who looks after the machines. Every chapter starts at 2 a.m. with something that went wrong, then teaches the Linux, Git, networking and debugging skills that fix it, with real commands, real output and the questions interviewers ask.</p>'
-         '<div class="sdmeta"><span>14 chapters</span><span>five parts</span><span>real commands, real output</span><span>interview questions on every page</span></div></header>']
+         '<div class="sdprog" id="sd-prog"><div><span class="t">0 pages finished</span><div class="meter"><i></i></div></div><a class="btn pri lg" href="#"><span>Start</span></a></div><div class="sdmeta"><span>14 chapters</span><span>five parts</span><span>real commands, real output</span><span>interview questions on every page</span></div></header>']
     p.append(k.strip([
         {"title": "2:07 a.m.", "kind": "bad", "scene": lambda cx, cy, w: k.phone(cx - 44, cy, "pager", "bad") + k.alert(cx + 40, cy - 4, None), "caption": "The pager goes off. The site is slow and nobody knows why."},
         {"title": "2:19 a.m.", "kind": "warn", "scene": lambda cx, cy, w: k.person(cx - 50, cy - 8, 1.1, "warn") + k.server(cx + 36, cy, "server", "warn") + k.flow(cx - 24, cy, cx + 6, cy, "warn"), "caption": "You follow a method: look, measure, narrow down. The log shows the culprit."},
@@ -108,7 +108,7 @@ def render_landing():
              '<div class="sdcard"><h3>Go deeper when you need</h3><p>Each chapter links to the full reference lessons and labs. Looking for system design? Try the <a href="../design/index.html">System Design course</a>.</p></div></div>'
              '<p class="sdnote">The earlier long modules are still available in the <a href="../systems.html">reference library</a>.</p></div>')
     desc = "Linux, Git, networking, debugging and operations, taught as a night shift at a small shop: fourteen chapters with real commands and interview questions."
-    return PAGE.format(title="Be the engineer people call when things break", desc=html.escape(desc, quote=True), url=SITE_URL + "toolkit/", favicon=FAVICON, css=CSS + k.CSS + SITE_CSS,
+    return PAGE.format(tail="", title="Be the engineer people call when things break", desc=html.escape(desc, quote=True), url=SITE_URL + "toolkit/", favicon=FAVICON, css=CSS + k.CSS + SITE_CSS,
                        slug="index", rail_btn=sd2.rail_button(), **sd2._ctx_fields(), i_right=icon("right"), i_theme=icon("theme"), crumb="Overview",
                        nav="<h4>The course</h4>" + "".join(f'<a href="#"><b>{i + 1}</b>{html.escape(pt.split(". ", 1)[1])}</a>' for i, (pt, _pd, _r) in enumerate(PARTS)),
                        body=f'<div>{"".join(p)}</div><script>{done_js}</script>', js=JS, ic="{}")

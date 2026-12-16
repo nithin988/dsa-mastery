@@ -1,4 +1,4 @@
-"""Systems Mastery S12: troubleshooting playbooks."""
+"""Dry Run Systems S12: troubleshooting playbooks."""
 import sysviz as v
 
 FLOW_VIZ = v.figure(

@@ -101,7 +101,7 @@ DSA_NAV = []  # [(file, title, phase)] filled by build.py before pages render
 
 LOGO_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor" class="lg-bg"/>'
             '<path d="M6 17h4v-4h4V9h4" fill="none" stroke="var(--logo-fg,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-            '<circle cx="18" cy="9" r="1.7" fill="#2dd4bf"/></svg>')
+            '<circle cx="18" cy="9" r="1.7" fill="#f5b942"/></svg>')
 
 
 def rail(section, root=""):
@@ -131,25 +131,37 @@ def rail(section, root=""):
     amz_subs = "".join(f'<a href="{root}amazon.html#{a}" data-s="{n.lower()}">{n}</a>' for a, n in AMZ_SECTIONS)
     return (
         '<nav class="rail" id="rail" aria-label="Sections">'
-        f'<a class="rail-brand" href="{root}index.html" title="Mastery home"><span class="logo" aria-hidden="true">{LOGO_SVG}</span><span class="l"><b>Mastery</b><small>Interview prep</small></span></a>'
+        f'<a class="rail-brand" href="{root}index.html" title="Dry Run home"><span class="logo" aria-hidden="true">{LOGO_SVG}</span><span class="l"><b>Dry Run</b><small>Interview prep</small></span></a>'
         f'<label class="rail-search">{icon("search")}<input id="rail-q" type="search" placeholder="Search topics" aria-label="Search the menu" autocomplete="off"></label>'
         '<div class="rail-scroll">'
         '<div class="rail-g">Courses</div>'
         + item("home", root + "index.html", "home", "Home")
-        + tree("dsa", root + "dsa.html", "code", "DSA Mastery", dsa_subs)
+        + tree("dsa", root + "dsa.html", "code", "Algorithms", dsa_subs)
         + item("design", root + "design/index.html", "layers", "System design")
-        + item("toolkit", root + "toolkit/index.html", "server", "Systems Mastery")
+        + item("toolkit", root + "toolkit/index.html", "server", "Linux and systems")
         + tree("systems", root + "systems.html", "list", "Systems reference", sys_subs)
         + '<div class="rail-g">Companies</div>'
         + tree("amazon", root + "amazon.html", "stairs", "Amazon", amz_subs)
         + '<div class="rail-g">Tools</div>'
         + item("revise", root + "revise.html", "check", "Quick revision")
         + item("plan", root + "plan.html", "cal", "DSA study planner")
-        + item("gh", "https://github.com/nithin988/dsa-mastery", "ext", "GitHub", True)
         + '<p class="rail-none" hidden>Nothing matches.</p></div>'
         + '<button class="rail-i rail-pin" id="rail-pin" type="button" aria-pressed="false" title="Collapse or expand the menu"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg><span class="l">Collapse menu</span></button>'
         + "</nav><div class=\"rail-bd\" id=\"rail-bd\" hidden></div>"
+        + tabbar(section, root)
     )
+
+
+def tabbar(section, root=""):
+    """Bottom tab bar for phones: the five places people actually go. The menu button holds the rest."""
+    tabs = [("home", "index.html", "home", "Home"), ("dsa", "dsa.html", "code", "Algorithms"), ("design", "design/index.html", "layers", "Design"),
+            ("toolkit", "toolkit/index.html", "server", "Systems"), ("amazon", "amazon.html", "stairs", "Amazon")]
+    out = ""
+    for key, href, ic, label in tabs:
+        cur = ' aria-current="page"' if key == section else ""
+        out += f'<a href="{root}{href}"{cur}>{icon(ic)}<span>{label}</span></a>'
+    return f'<nav class="tabbar" aria-label="Main">{out}</nav>'
+
 
 
 def rail_button():
@@ -331,17 +343,17 @@ def render_topic(t):
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | DSA Mastery</title>
+<title>{title} | Dry Run DSA</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0f172a">
-<meta property="og:type" content="article"><meta property="og:site_name" content="DSA Mastery"><meta property="og:title" content="{title}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Dry Run DSA"><meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
 <link rel="icon" href="{favicon}">
 <style>{css}</style></head>
 <body class="has-rail" data-lang="java" data-file="{fname}" data-topic="{tid}">
 <a class="skip" href="#content">Skip to content</a>
 {rail}
-<header class="bar"><div class="bar-in">{rail_btn}<a class="brand" href="../index.html" aria-label="DSA Mastery home"><span class="logo" aria-hidden="true">DSA</span><b>DSA <span>Mastery</span></b></a>
+<header class="bar"><div class="bar-in">{rail_btn}<a class="brand" href="../index.html" aria-label="Dry Run DSA home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor" class="lg-bg"/><path d="M6 17h4v-4h4V9h4" fill="none" stroke="var(--logo-fg,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="9" r="1.7" fill="#f5b942"/></svg></span><b>Dry Run <span>DSA</span></b></a>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../dsa.html">DSA topics</a>{i_right}<span class="cur">{num} · {short}</span></nav>
 <span class="prog" id="prog" aria-live="polite"></span>
 <span class="seg" role="group" aria-label="Code language"><button id="b-java" class="on" aria-pressed="true">Java</button><button id="b-py" aria-pressed="false">Python</button></span>
@@ -354,7 +366,7 @@ PAGE = """<!DOCTYPE html>
 <div class="wrap">{side}<main id="content">{chips}
 {body}
 </main></div>
-<footer class="site-foot"><span>DSA Mastery: free, open study sheets. Progress is saved in your browser only.</span><span><a href="../dsa.html">All DSA topics</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
+<footer class="site-foot"><span>DSA Dry Run: free, open study sheets. Progress is saved in your browser only.</span><span><a href="../dsa.html">All DSA topics</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
 <script>window.DSA_TOPICS={cat};</script>
 <script>{js}</script>
 </body></html>

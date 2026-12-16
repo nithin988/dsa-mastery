@@ -1,4 +1,4 @@
-# Course 2 plan: Systems Mastery (Linux, Git, troubleshooting, system design, interviews)
+# Course 2 plan: Dry Run Systems (Linux, Git, troubleshooting, system design, interviews)
 
 Status: **M0 and M1 built and live** (hub, left rail, S02 to S06: Linux and Git, 15 verified labs). M2 onwards not started. Written 2026-10-31 after research. Companion to the DSA course (19 topics, live).
 
@@ -134,7 +134,7 @@ Requirements and scale assumptions stated; estimation shown (writes per second, 
 
 ## 6. Site and product changes needed
 
-- **Course hub:** landing page shows two courses (DSA Mastery, Systems Mastery) with role filters. Existing DSA URLs do not change, so links already shared keep working; new pages live under `systems/`.
+- **Course hub:** landing page shows two courses (Dry Run DSA, Dry Run Systems) with role filters. Existing DSA URLs do not change, so links already shared keep working; new pages live under `systems/`.
 - **New page components** in the shared template: mental-model box, lab box, playbook (decision list), case-file box, interview Q&A, sources table, cheat sheet.
 - **Planner:** extend to both courses with time estimates per module (reading, labs, drills) and role presets ("SDE in 8 weeks", "SRE in 12 weeks").
 - **Later (optional):** a mock-interviewer mode in the coach (bring-your-own Gemini key): it asks a design or troubleshooting question, you answer, and it critiques against a rubric. It would need clear labelling that it is practice feedback.
@@ -156,7 +156,7 @@ Requirements and scale assumptions stated; estimation shown (writes per second, 
 1. **Role focus:** build SDE-relevant modules first (M3, M4 early) or Linux, Git and troubleshooting first? Default: **Linux and Git first (M1), as in the table**, because it is testable and what your friends can use immediately.
 2. **Scope:** include low-level design (S25) and AI/ML design (S26)? Default: **yes, but last (M6)**.
 3. **Labs:** Linux labs need Docker on the learner's machine. Default: **yes, with a plain-text fallback walkthrough for people without Docker**.
-4. **Structure and name:** one site with two courses, DSA URLs unchanged, new pages under `systems/`. Default: **keep "DSA Mastery" as a course name and use a neutral umbrella for the site; you pick the umbrella name** (examples: "Mastery", "Interview Mastery").
+4. **Structure and name:** one site with two courses, DSA URLs unchanged, new pages under `systems/`. Default: **keep "Dry Run DSA" as a course name and use a neutral umbrella for the site; you pick the umbrella name** (examples: "Mastery", "Interview Mastery").
 5. **Company wording:** keep company-specific advice labelled as candidate-reported unless it comes from the company's own pages. Default: **yes**.
 
 ## 9. Risks

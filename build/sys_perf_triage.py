@@ -1,4 +1,4 @@
-"""Systems Mastery S10: Linux performance triage."""
+"""Dry Run Systems S10: Linux performance triage."""
 import sysviz as v
 
 USE_VIZ = v.figure(

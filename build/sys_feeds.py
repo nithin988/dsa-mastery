@@ -1,4 +1,4 @@
-"""Systems Mastery S28: feeds, chat and notifications (reference module behind the news feed, chat and notification pages)."""
+"""Dry Run Systems S28: feeds, chat and notifications (reference module behind the news feed, chat and notification pages)."""
 from sys_feeds_a import LESSONS_A
 from sys_feeds_b import LESSONS_B, TAIL
 

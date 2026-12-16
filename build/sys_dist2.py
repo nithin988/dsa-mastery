@@ -1,4 +1,4 @@
-"""Systems Mastery S22: distributed systems essentials (deep version, runnable simulations and a real lost-reply server)."""
+"""Dry Run Systems S22: distributed systems essentials (deep version, runnable simulations and a real lost-reply server)."""
 from sys_dist2_a import LESSONS_A
 from sys_dist2_b import LESSONS_B
 from sys_distributed import MODULE as OLD

@@ -1,4 +1,4 @@
-"""Systems Mastery S26: designing for reliability and operations (real nginx canaries, supervisors, metrics, PostgreSQL restores)."""
+"""Dry Run Systems S26: designing for reliability and operations (real nginx canaries, supervisors, metrics, PostgreSQL restores)."""
 from sys_rel2_a import LESSONS_A
 from sys_rel2_b import LESSONS_B, TAIL
 from sys_reliability_design import MODULE as OLD

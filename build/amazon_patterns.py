@@ -1,7 +1,7 @@
 """Pattern playbook for the Amazon question bank.
 
 Each pattern: key -> dict(name, topic, cues, decide, approach, cx, io, trap)
-  topic   : DSA Mastery topic number (page topics/NN_*.html) that teaches the pattern
+  topic   : Dry Run DSA topic number (page topics/NN_*.html) that teaches the pattern
   cues    : phrases in the problem statement that point to this pattern
   decide  : the one-line test that separates it from look-alike patterns
   approach: the template to write

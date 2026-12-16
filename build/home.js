@@ -32,6 +32,6 @@ apply();
 /* share */
 function share(btn){var url=location.href.split('#')[0],lab=$('span',btn);
  function done(){var old=lab.textContent;lab.textContent='Link copied';setTimeout(function(){lab.textContent=old},1600)}
- if(navigator.share){navigator.share({title:'DSA Mastery',text:'Free pattern-based DSA study sheets with animations, Java and Python code.',url:url}).catch(function(){})}
+ if(navigator.share){navigator.share({title:'Dry Run DSA',text:'Free pattern-based DSA study sheets with animations, Java and Python code.',url:url}).catch(function(){})}
  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){})}}
 $$('[data-share]').forEach(function(b){b.onclick=function(){share(b)}});

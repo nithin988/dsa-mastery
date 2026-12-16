@@ -1,4 +1,4 @@
-"""Systems Mastery S21: design warm-ups (URL shortener, pastebin, rate limiter, ID generator, key-value store)."""
+"""Dry Run Systems S21: design warm-ups (URL shortener, pastebin, rate limiter, ID generator, key-value store)."""
 import sysviz as v
 
 SHORT_VIZ = v.figure(

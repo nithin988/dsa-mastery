@@ -10,7 +10,7 @@ import re
 
 import sd2kit
 import syscatalog
-from lib import CSS, FAVICON, SITE_URL, icon, md, rail, rail_button, ul
+from lib import LOGO_SVG, CSS, FAVICON, SITE_URL, icon, md, rail, rail_button, ul
 import lib_sys
 from lib_sys import load_outputs, render_cmd, runnable
 
@@ -95,19 +95,62 @@ SITE_CSS = """
 .sdland .pcard.soon{opacity:.6;background:var(--soft)}.sdland .pcard:not(.soon):hover{border-color:var(--acc)}
 @media(max-width:1020px){.sdw{grid-template-columns:1fr;gap:0;padding:14px 14px 50px}.sdnav{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px;-webkit-overflow-scrolling:touch}.sdnav h4,.sdnav .done{display:none}.sdnav a{flex:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;border-left-width:1px;white-space:nowrap}.sdnav a b{display:none}.sdreal>div{grid-template-columns:1fr;gap:4px}.sdsteps>li{padding-left:52px}}
 @media(max-width:560px){.sdsec>h2{font-size:20px}.sdsec>h2 small{display:none}.sdfoot{flex-direction:column}}
+
+/* ===== premium layer ===== */
+.rp{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}.rp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--done))}
+.sdw{max-width:1200px;gap:46px;grid-template-columns:236px minmax(0,1fr);padding-top:26px}
+.sdw main,.sdmain{max-width:800px}
+.sdhero{padding:34px 38px 30px;border:1px solid var(--line);border-radius:20px;margin-bottom:6px;background-color:var(--surf);box-shadow:var(--sh);
+ background-image:radial-gradient(60% 90% at 100% 0%,var(--acc-soft),transparent 70%);background-size:auto;background-position:0 0}
+.sdhero .eyebrow{font-size:13.5px;color:var(--mut);gap:12px;margin-bottom:10px}
+.sdhero .tag{background:none;border:0;padding:0;color:var(--acc);font-weight:700;font-size:13.5px}
+.sdhero h1{font-family:var(--display);font-size:clamp(32px,4.6vw,48px);line-height:1.06;letter-spacing:-.02em;font-weight:650;margin:0 0 12px;text-wrap:balance}
+.sdhero .lead{font-size:18px;max-width:60ch;color:var(--txt);margin:0 0 18px}
+.sdmeta{gap:6px 22px}.sdmeta span{background:none;border:0;padding:0;font-size:13.5px;color:var(--mut)}
+.sdmeta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--done);margin-right:8px;vertical-align:middle}
+.sdprog{display:flex;align-items:center;gap:22px;margin:4px 0 18px;flex-wrap:wrap}.sdprog>div{flex:1;min-width:220px;max-width:340px}.sdprog .t{display:block;font-size:13px;color:var(--mut);margin-bottom:7px}
+.sdprog .btn{max-width:100%}.sdprog .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sdsec{margin-top:54px}
+.sdsec>h2{font-family:var(--display);font-size:28px;font-weight:650;letter-spacing:-.015em;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.sdsec>h2 .n{background:none;border:1.5px solid var(--ink);color:var(--ink);width:34px;height:34px;font:700 13px ui-monospace,Consolas,monospace}
+.sdsec>h2 small{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;color:var(--mut)}
+.sdstory p:first-of-type::first-letter{font-family:var(--display);color:var(--ink)}
+.sdone{border-radius:14px;font-family:var(--display);font-size:19px;padding:20px 26px}
+.sdquote{border-radius:0 12px 12px 0}
+.sdsteps>li,.sdcard,.sdx,.sdq,.sdreal>div,.sdland .pcard,.sdland .node,.sdrecap,.sddeeper a{border-radius:14px}
+.sdsteps>li::before{background:var(--ink);color:var(--ink-fg)}
+.sdtable{border-collapse:separate;border-spacing:0;border:0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:var(--surf)}
+.sdtable th{background:var(--soft);font-size:13px;font-weight:700}.sdtable th,.sdtable td{border:0;border-bottom:1px solid var(--line2)}.sdtable tr:last-child td{border-bottom:0}.sdtable tbody tr:hover td{background:var(--hd)}
+.sdq>header .who,.sdq h4,.sdq .say .lbl2{text-transform:none;letter-spacing:0}.sdq h4{font-size:14px;color:var(--fg)}.sdq .say .lbl2{font-size:13px}
+.sdnav h4{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700;color:var(--fg)}
+.sdnav a{border-left:0;border-radius:8px}.sdnav a.on{box-shadow:inset 3px 0 0 var(--acc)}
+.sdnav .done{border-radius:12px;display:flex;gap:8px;align-items:center;cursor:pointer;background:var(--surf)}
+.sdfoot a{border-radius:14px;padding:16px 20px;font-family:var(--display);font-size:18px;font-weight:650;transition:border-color .15s,box-shadow .15s}.sdfoot a:hover{border-color:var(--acc);box-shadow:var(--sh-lg)}
+.sdfoot a small{font:600 12.5px var(--font);color:var(--acc);margin-bottom:2px}
+.sdland h2{font-family:var(--display);font-size:30px;margin:50px 0 6px;font-weight:650;letter-spacing:-.015em}
+.sdland .path::before{background:var(--line);width:2px;left:-29px}
+.sdland .node,.sdland .pcard{padding:15px 18px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.sdland .node:not(.soon):hover,.sdland .pcard:not(.soon):hover{box-shadow:var(--sh-lg)}
+.sdland .node::before{border-width:2px;font-family:ui-monospace,Consolas,monospace}
+.sdland .node.is-done::before{background:var(--done);border-color:var(--done);color:#fff;content:"\2713"}
+.sdland .pcard.is-done{border-color:var(--done-line)}
+.sdland .pill{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-line)}.sdland .pill.tick-ok{background:var(--done-soft);color:var(--done);border-color:var(--done-line)}
+body[data-sd=index] .sdnav .done{display:none}
+@media(max-width:1020px){.sdw{grid-template-columns:minmax(0,1fr);gap:0}.sdnav{max-width:100%;align-items:center;height:auto}.sdnav a{white-space:nowrap;height:auto}}
+@media(max-width:700px){.sdhero{padding:22px 18px}.sdsec>h2{font-size:23px}}
 """
 
-CTX = dict(folder="design", out=OUT_DIR, site="System Design", logo="SD", brand="System <span>Design</span>", aria="System design home", rail="design",
+CTX = dict(folder="design", out=OUT_DIR, site="System Design", logo=LOGO_SVG, brand="System <span>Design</span>", aria="System design home", rail="design",
            story="The ShopKart story")
 
 
 def set_course(name):
-    """Switch the renderer between the System Design course and the Systems Mastery (toolkit) course."""
+    """Switch the renderer between the System Design course and the Dry Run Systems (toolkit) course."""
     if name == "toolkit":
-        CTX.update(folder="toolkit", out=os.path.join(ROOT, "toolkit"), site="Systems Mastery", logo="SM", brand="Systems <span>Mastery</span>", aria="Systems Mastery home",
+        CTX.update(folder="toolkit", out=os.path.join(ROOT, "toolkit"), site="Dry Run Systems", logo=LOGO_SVG, brand="Dry Run <span>Systems</span>", aria="Dry Run Systems home",
                    rail="toolkit", story="Night shift at ShopKart")
     else:
-        CTX.update(folder="design", out=OUT_DIR, site="System Design", logo="SD", brand="System <span>Design</span>", aria="System design home", rail="design",
+        CTX.update(folder="design", out=OUT_DIR, site="System Design", logo=LOGO_SVG, brand="System <span>Design</span>", aria="System design home", rail="design",
                    story="The ShopKart story")
 
 
@@ -117,21 +160,22 @@ def _ctx_fields():
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | {site} | Mastery</title>
+<title>{title} | {site}{tail}</title>
 <meta name="description" content="{desc}"><meta name="theme-color" content="#0f172a">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Mastery"><meta property="og:title" content="{title}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Dry Run"><meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
 <link rel="icon" href="{favicon}">
 <style>{css}</style></head>
 <body class="has-rail" data-sd="{slug}">
 <a class="skip" href="#content">Skip to content</a>
+<div class="rp" aria-hidden="true"><i id="rp-i"></i></div>
 {rail}
 <header class="bar"><div class="bar-in">{rail_btn}<a class="brand" href="index.html" aria-label="{aria}"><span class="logo" aria-hidden="true">{logo}</span><b>{brand}</b></a>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a>{i_right}<a href="index.html">{site}</a>{i_right}<span class="cur">{crumb}</span></nav>
 <span style="margin-left:auto"></span><button id="b-theme" class="iconbtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">{i_theme}</button></div></header>
 <div class="sdw"><nav class="sdnav" aria-label="On this page"><h4>On this page</h4>{nav}<label class="done"><input type="checkbox" id="sd-done"> I finished this page</label></nav>
 <main id="content" class="sdmain">{body}</main></div>
-<footer class="site-foot"><span>Mastery: free, open study sheets. Progress is saved in your browser only.</span><span><a href="index.html">Course map</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
+<footer class="site-foot"><span>Dry Run: free, open study sheets. Progress is saved in your browser only.</span><span><a href="index.html">Course map</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
 <script>(function(){{var IC={ic};{js}}})();</script>
 </body></html>
 """
@@ -140,11 +184,12 @@ JS = """
 var slug=document.body.getAttribute('data-sd'),K='sd2-done';
 function get(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}}
 var cb=document.getElementById('sd-done');if(cb){var s=get();cb.checked=!!s[slug];cb.onchange=function(){var s=get();if(cb.checked)s[slug]=1;else delete s[slug];try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}}
-var links=[].slice.call(document.querySelectorAll('.sdnav a'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+var links=[].slice.call(document.querySelectorAll('.sdnav a'));var secs=links.map(function(a){return (a.getAttribute('href')||'#').length>1?document.querySelector(a.getAttribute('href')):null}).filter(Boolean);
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(function(s){io.observe(s)})}
 var tb=document.getElementById('b-theme');if(tb){var R=document.documentElement;var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t)R.setAttribute('data-theme',t);tb.onclick=function(){var n=R.getAttribute('data-theme')==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}}}
 """
 
+JS += "\n(function(){var i=document.getElementById('rp-i');if(!i)return;function f(){var h=document.documentElement,t=h.scrollHeight-h.clientHeight;i.style.width=(t>0?Math.min(100,100*h.scrollTop/t):0)+'%'}addEventListener('scroll',f,{passive:true});f()})();\n(function(){if(document.body.getAttribute('data-sd')!=='index')return;var s={};try{s=JSON.parse(localStorage.getItem('sd2-done')||'{}')}catch(e){}\n var items=[].slice.call(document.querySelectorAll('a.node[data-slug],a.pcard[data-slug]')),done=items.filter(function(a){return s[a.dataset.slug]});\n items.forEach(function(a){if(s[a.dataset.slug])a.classList.add('is-done')});\n var box=document.getElementById('sd-prog');if(!box||!items.length)return;var nx=items.filter(function(a){return !s[a.dataset.slug]})[0]||items[0];\n box.querySelector('.t').textContent=done.length+' of '+items.length+' pages finished';box.querySelector('.meter i').style.width=(100*done.length/items.length)+'%';\n var g=box.querySelector('a.btn');g.href=nx.getAttribute('href');g.querySelector('span').textContent=(done.length?'Continue: ':'Start: ')+((nx.querySelector('b')||{}).textContent||'')})();\n"
 JS += "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rail.js"), encoding="utf-8").read()
 
 
@@ -318,7 +363,7 @@ def _foot(prev, nxt):
 
 def _page(c, nav, body, crumb):
     desc = re.sub(r"[`*]", "", c["tagline"])[:230]
-    return PAGE.format(title=html.escape(c["title"]), desc=html.escape(desc, quote=True), url=SITE_URL + CTX["folder"] + "/" + c["slug"] + ".html", favicon=FAVICON,
+    return PAGE.format(tail=("" if "Dry Run" in CTX["site"] else " | Dry Run"), title=html.escape(c["title"]), desc=html.escape(desc, quote=True), url=SITE_URL + CTX["folder"] + "/" + c["slug"] + ".html", favicon=FAVICON,
                        css=CSS + sd2kit.CSS + SITE_CSS, slug=c["slug"], rail_btn=rail_button(), **_ctx_fields(), i_right=icon("right"), i_theme=icon("theme"),
                        crumb=html.escape(crumb), nav=nav, body=body, js=JS, ic=json.dumps({}))
 
@@ -328,8 +373,8 @@ def render_landing(course):
     done_js = "var s={};try{s=JSON.parse(localStorage.getItem('sd2-done')||'{}')}catch(e){}[].forEach.call(document.querySelectorAll('[data-slug]'),function(n){if(s[n.dataset.slug]){var t=n.querySelector('.pill');if(t){t.textContent='Done';t.classList.add('tick-ok')}}});"
     parts = []
     parts.append('<header class="sdhero"><div class="eyebrow"><span class="tag">System design</span>One story, twenty pages</div>'
-                 '<h1>How real products are built</h1><p class="lead">Follow one small shop, ShopKart, as it grows from one server to millions of customers. Every building block arrives when something breaks, so you learn what it is for, how it works and how to explain it in an interview.</p>'
-                 '<div class="sdmeta"><span>9 chapters</span><span>10 whiteboard problems</span><span>1 interview playbook</span><span>real experiments, real output</span></div></header>')
+                 '<h1>How real products are built</h1><p class="lead">Follow one small shop, ShopKart, from one server to millions of customers. Every building block arrives when something breaks, so you learn why it exists and how to explain it.</p>'
+                 '<div class="sdprog" id="sd-prog"><div><span class="t">0 pages finished</span><div class="meter"><i></i></div></div><a class="btn pri lg" href="#"><span>Start</span></a></div><div class="sdmeta"><span>9 chapters</span><span>10 whiteboard problems</span><span>1 interview playbook</span><span>real experiments, real output</span></div></header>')
     parts.append(sd2kit.strip([
         {"title": "Day 1", "kind": "", "scene": lambda cx, cy, w: sd2kit.crowd(cx, cy - 52, 2, 34, .85) + sd2kit.scaled(sd2kit.server(cx - 46, cy + 22, "web") + sd2kit.database(cx + 46, cy + 22, "data", "ok") + sd2kit.flow(cx - 14, cy + 22, cx + 18, cy + 22, "ok"), cx, cy + 22, .9), "caption": "One server, one database, ten customers. Everything is fine."},
         {"title": "Day 90", "kind": "bad", "scene": lambda cx, cy, w: sd2kit.crowd(cx, cy - 52, 5, 24, .72, "bad") + sd2kit.scaled(sd2kit.server(cx - 46, cy + 22, "web", "warn") + sd2kit.database(cx + 46, cy + 22, "data", "bad") + sd2kit.flow(cx - 14, cy + 22, cx + 18, cy + 22, "bad"), cx, cy + 22, .9), "caption": "Black Friday. Thousands of customers. The site is down."},
@@ -352,7 +397,7 @@ def render_landing(course):
     parts.append('<p class="sdnote">Prefer the full reference? The earlier, longer modules are still available in the <a href="../systems.html">reference library</a> and each page links to the matching lessons.</p></div>')
     body = "".join(parts)
     desc = "System design explained as one story: a small shop grows from one server to millions of customers. Nine chapters, ten interview problems, real experiments."
-    return PAGE.format(title="How real products are built", desc=html.escape(desc, quote=True), url=SITE_URL + "design/", favicon=FAVICON, css=CSS + sd2kit.CSS + SITE_CSS,
+    return PAGE.format(tail=("" if "Dry Run" in CTX["site"] else " | Dry Run"), title="How real products are built", desc=html.escape(desc, quote=True), url=SITE_URL + "design/", favicon=FAVICON, css=CSS + sd2kit.CSS + SITE_CSS,
                        slug="index", rail_btn=rail_button(), **_ctx_fields(), i_right=icon("right"), i_theme=icon("theme"), crumb="Overview",
                        nav='<h4>The course</h4><a href="#"><b>1</b>Part 1: the story</a><a href="#"><b>2</b>Part 2: problems</a><a href="#"><b>3</b>Part 3: playbook</a>',
                        body=f'<div class="sdmain-wrap">{body}</div><script>{done_js}</script>', js=JS, ic="{}")

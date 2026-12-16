@@ -1,4 +1,4 @@
-"""Systems Mastery S01: how a computer runs programs."""
+"""Dry Run Systems S01: how a computer runs programs."""
 import sysviz as v
 
 STACK_VIZ = v.figure(

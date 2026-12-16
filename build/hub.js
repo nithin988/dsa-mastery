@@ -18,7 +18,7 @@ course('dsa',window.HUB_DSA||[],'dsa-progress','dsa-last','topics/','problems so
 course('sys',window.HUB_SYS||[],'sys-progress','sys-last','systems/','steps done');
 function share(btn){var url=location.href.split('#')[0],lab=$('span',btn);
  function done(){var old=lab.textContent;lab.textContent='Link copied';setTimeout(function(){lab.textContent=old},1600)}
- if(navigator.share){navigator.share({title:'Mastery',text:'Free study courses for engineers: DSA, Linux, Git, troubleshooting and system design.',url:url}).catch(function(){})}
+ if(navigator.share){navigator.share({title:'Dry Run',text:'Free study courses for engineers: DSA, Linux, Git, troubleshooting and system design.',url:url}).catch(function(){})}
  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){})}}
 $$('[data-share]').forEach(function(b){b.onclick=function(){share(b)}});
 
@@ -41,4 +41,19 @@ $$('[data-share]').forEach(function(b){b.onclick=function(){share(b)}});
  document.getElementById('finder').onsubmit=function(e){e.preventDefault();render(inp.value)};
  inp.addEventListener('input',function(){render(inp.value)});
  inp.value=EX[0];render(EX[0]);
+})();
+/* Hero trace: a dry run of two pointers on a sorted array, looping. Static when motion is reduced. */
+(function(){
+ var f=document.getElementById('trace');if(!f)return;
+ var steps=[[0,3,'2 + 15 = 17, over 9: move <b>r</b> left'],[0,2,'2 + 11 = 13, over 9: move <b>r</b> left'],[0,1,'2 + 7 = 9: <b>found</b>']];
+ var cells=f.querySelectorAll('.tr-c'),s=f.querySelector('.tr-s'),i=0,t=0;
+ function show(n){var st=steps[n];f.style.setProperty('--l',st[0]);f.style.setProperty('--r',st[1]);
+  f.querySelector('.tr-p.l').style.setProperty('--p',st[0]);f.querySelector('.tr-p.r').style.setProperty('--p',st[1]);
+  cells.forEach(function(c,k){c.classList.toggle('on',k===st[0]||k===st[1])});
+  if(n===steps.length-1)f.setAttribute('data-found','');else f.removeAttribute('data-found');
+  s.innerHTML=st[2]}
+ var mq=matchMedia('(prefers-reduced-motion: reduce)');
+ function tick(){i=(i+1)%steps.length;show(i);t=setTimeout(tick,i===steps.length-1?2600:1500)}
+ function run(){clearTimeout(t);if(mq.matches||document.hidden){show(steps.length-1);return}i=0;show(0);t=setTimeout(tick,1500)}
+ document.addEventListener('visibilitychange',run);mq.addEventListener('change',run);run();
 })();

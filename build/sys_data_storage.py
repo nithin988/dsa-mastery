@@ -1,4 +1,4 @@
-"""Systems Mastery S17: data storage."""
+"""Dry Run Systems S17: data storage."""
 import sysviz as v
 
 CHOOSE_VIZ = v.figure(

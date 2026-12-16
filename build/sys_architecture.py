@@ -1,4 +1,4 @@
-"""Systems Mastery S19: architecture and API patterns."""
+"""Dry Run Systems S19: architecture and API patterns."""
 import sysviz as v
 
 API_VIZ = v.figure(

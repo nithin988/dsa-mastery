@@ -178,7 +178,7 @@ function groupWeeks(days){
 
 /* exports for the page: plain text and calendar */
 function toText(plan){
-  var o=['DSA Mastery study plan','Finish: '+(plan.stats.finish?fmtDay(parseISO(plan.stats.finish)):'-')+' | '+fmtMin(plan.stats.totalMin)+' over '+plan.stats.studyDays+' study days',''];
+  var o=['Dry Run DSA study plan','Finish: '+(plan.stats.finish?fmtDay(parseISO(plan.stats.finish)):'-')+' | '+fmtMin(plan.stats.totalMin)+' over '+plan.stats.studyDays+' study days',''];
   plan.weeks.forEach(function(w){o.push('Week '+w.n+' ('+fmtShort(parseISO(w.start))+' to '+fmtShort(parseISO(w.end))+', '+fmtMin(w.minutes)+')');
     w.days.forEach(function(d){if(d.rest||!d.tasks.length)return;o.push('  '+fmtDay(parseISO(d.date))+' ('+fmtMin(d.minutes)+')');
       d.tasks.forEach(function(t){o.push('    [ ] '+t.title+' ('+t.minutes+' min)')})});o.push('')});
@@ -186,7 +186,7 @@ function toText(plan){
 }
 function icsEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
 function toICS(plan,stamp){
-  var o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DSA Mastery//Study planner//EN','CALSCALE:GREGORIAN'];
+  var o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dry Run DSA//Study planner//EN','CALSCALE:GREGORIAN'];
   plan.days.forEach(function(d){if(d.rest||!d.tasks.length)return;var a=parseISO(d.date),b=addDays(a,1);
     var ymd=function(x){return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())};
     o.push('BEGIN:VEVENT','UID:dsa-'+d.date+'@dsa-mastery','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(a),'DTEND;VALUE=DATE:'+ymd(b),

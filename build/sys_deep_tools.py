@@ -1,4 +1,4 @@
-"""Systems Mastery S11: deep debugging tools (strace, lsof, tcpdump, gdb)."""
+"""Dry Run Systems S11: deep debugging tools (strace, lsof, tcpdump, gdb)."""
 import sysviz as v
 
 TOOLS_VIZ = v.figure(

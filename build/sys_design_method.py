@@ -1,4 +1,4 @@
-"""Systems Mastery S15: the design method and estimation."""
+"""Dry Run Systems S15: the design method and estimation."""
 import sysviz as v
 
 REQ_VIZ = v.figure(

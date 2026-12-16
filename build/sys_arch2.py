@@ -1,4 +1,4 @@
-"""Systems Mastery S24: architecture patterns (monolith to services, strangler migration, event sourcing, CQRS, data ownership)."""
+"""Dry Run Systems S24: architecture patterns (monolith to services, strangler migration, event sourcing, CQRS, data ownership)."""
 from sys_arch2_a import LESSONS_A
 from sys_arch2_b import LESSONS_B, TAIL
 

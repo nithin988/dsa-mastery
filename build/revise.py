@@ -64,7 +64,7 @@ def revise_html(live_modules, catalog_json):
     nq = sum(len(m["interview"]) for m in mods)
     ncards = sum(len(m["selftest"]) + len(m["recall"]) for m in mods)
     desc = "Quick interview revision for Linux, Git, troubleshooting and system design: questions with strong-answer outlines, flashcards, cheat sheets and a guide to explaining how you would resolve a situation."
-    return (head("Quick revision | Mastery", desc, SITE_URL + "revise.html", "Quick revision")
+    return (head("Quick revision | Dry Run", desc, SITE_URL + "revise.html", "Quick revision")
             + f"""
 <body class="has-rail" data-revise="1">
 <a class="skip" href="#content">Skip to content</a>
@@ -80,7 +80,7 @@ def revise_html(live_modules, catalog_json):
 <div id="rv-body" aria-live="polite"></div>
 <template id="how-tpl">{HOW}</template>
 </main>
-<footer class="site-foot"><span>Mastery: free, open study sheets. Company notes are what candidates report, not official. Progress is saved in your browser only.</span><span><a href="systems.html">Systems Mastery</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
+<footer class="site-foot"><span>Dry Run: free, open study sheets. Company notes are what candidates report, not official. Progress is saved in your browser only.</span><span><a href="systems.html">Dry Run Systems</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
 {scripts("[]", "window.REVISE=" + data + ";", _read("revise.js"))}
 </body></html>
 """)

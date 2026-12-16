@@ -216,7 +216,7 @@ def render(qs):
 <p class="sub">Share of total three-month frequency by pattern. Start at the top: the first {half} patterns cover about half of everything reported.</p>
 <div class="az-scroll"><table><thead><tr><th>Pattern</th><th class="num">Questions</th><th class="num">Share of weight</th><th class="num">Tier 1</th><th class="num">E / M / H</th><th>Course topic</th></tr></thead><tbody>{pw}</tbody></table></div>
 <h2 id="topics">By course topic</h2>
-<div class="az-scroll"><table><thead><tr><th>DSA Mastery topic</th><th class="num">Questions</th><th class="num">E / M / H</th></tr></thead><tbody>{tw}</tbody></table></div>
+<div class="az-scroll"><table><thead><tr><th>Dry Run DSA topic</th><th class="num">Questions</th><th class="num">E / M / H</th></tr></thead><tbody>{tw}</tbody></table></div>
 
 <h2 id="cues">Cue finder: what the question says, what to use</h2>
 <p class="sub">Type a word from the question (for example "sorted", "k-th", "prerequisite", "all possible").</p>
@@ -240,13 +240,13 @@ def render(qs):
 <tbody>{"".join(qrows)}</tbody></table></div>
 <p class="sub" style="margin-top:14px">Want the spreadsheet version with the same data, formulas and a study plan? Download <a href="data/amazon/amazon-dsa-sheet.xlsx" download>amazon-dsa-sheet.xlsx</a>.</p>
 </div></main>
-<footer class="site-foot"><span>Amazon sheet: frequencies are candidate-reported tendencies, not official data. Source: <a href="{SOURCE}" target="_blank" rel="noopener">leetcode-companywise-interview-questions</a></span><span><a href="dsa.html">DSA Mastery</a></span></footer>
+<footer class="site-foot"><span>Amazon sheet: frequencies are candidate-reported tendencies, not official data. Source: <a href="{SOURCE}" target="_blank" rel="noopener">leetcode-companywise-interview-questions</a></span><span><a href="dsa.html">Dry Run DSA</a></span></footer>
 """
     desc = "Amazon coding interview sheet: most reported LeetCode questions grouped by pattern, with frequency, difficulty, how to spot each pattern and what to ask about input and output."
-    head = sitepages.head("Amazon interview sheet | DSA Mastery", desc, SITE_URL + "amazon.html", "Amazon interview sheet")
+    head = sitepages.head("Amazon interview sheet | Dry Run DSA", desc, SITE_URL + "amazon.html", "Amazon interview sheet")
     head = head.replace("</style></head>", CSS_EXTRA + "</style></head>")
     return (head + f'\n<body class="has-rail">\n<a class="skip" href="#content">Skip to content</a>\n{rail("amazon")}\n'
-            + sitepages.topbar("AMZ", "Amazon sheet", "amazon.html", f'<a class="btn" href="dsa.html">{icon("code")}<span class="t-long">DSA Mastery</span></a>', [("Home", "index.html"), ("Companies", None), ("Amazon", None)])
+            + sitepages.topbar("AMZ", "Amazon sheet", "amazon.html", f'<a class="btn" href="dsa.html">{icon("code")}<span class="t-long">Dry Run DSA</span></a>', [("Home", "index.html"), ("Companies", None), ("Amazon", None)])
             + body + sitepages.scripts("[]", "", PAGE_JS) + "\n</body></html>\n")
 
 

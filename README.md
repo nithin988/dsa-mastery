@@ -1,4 +1,4 @@
-# Mastery: DSA and Systems
+# Dry Run: DSA, systems and system design
 
 Pattern-based Data Structures and Algorithms revision sheets for interview preparation. One self-contained HTML page per topic, each with intuition, a step-through animation, code in Java and Python, complexity, common traps and a ladder of LeetCode problems.
 
@@ -39,7 +39,7 @@ Every page has a **Download** button (and the index has one per topic), so frien
 
 [`amazon.html`](amazon.html) groups the 400 questions most reported for Amazon in the last three months by the pattern that solves them: a 6-step method, a cue finder (what the question says, what to use), a playbook per pattern (decision rule, template, complexity to say, input and output questions, common trap) and a filterable question bank with frequency, difficulty and tier. The same data is in [`data/amazon/amazon-dsa-sheet.xlsx`](data/amazon/amazon-dsa-sheet.xlsx) with live progress formulas and a four-week plan. Frequencies are candidate-reported tendencies from [this list](https://github.com/snehasishroy/leetcode-companywise-interview-questions/tree/master/amazon), not official data. Rebuild with `python build/build.py` (page) and `python build/amazon_sheet.py` (spreadsheet); patterns live in `build/amazon_patterns.py`, question labels in `build/amazon_data.py`.
 
-## Course 2: Systems Mastery (in progress)
+## Course 2: Dry Run Systems (in progress)
 
 Linux, Git, troubleshooting, system design and interviews, kept separate from DSA (own landing page `systems.html`, own progress store, left navigation rail on every page). The plan and content policy are in [docs/COURSE2_PLAN.md](docs/COURSE2_PLAN.md).
 

@@ -1,4 +1,4 @@
-/* Animations for Systems Mastery modules. Same step format as sims.js:
+/* Animations for Dry Run Systems modules. Same step format as sims.js:
    {a:[cells], ptr:{label:idx}, hi:[], ok:[], dim:[], aux:{label,items}, note, cols?, graph?:{nodes,edges,directed,w,h}, eok?} */
 function rng(x,y){var r=[];for(var i=x;i<=y;i++)r.push(i);return r}
 function mapStr(m){var k=Object.keys(m);return '{'+k.map(function(x){return x+':'+m[x]}).join(', ')+'}'}

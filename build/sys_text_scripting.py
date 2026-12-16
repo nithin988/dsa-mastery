@@ -1,4 +1,4 @@
-"""Systems Mastery S03: text processing and scripting."""
+"""Dry Run Systems S03: text processing and scripting."""
 import sysviz as v
 
 URL_TL = "https://nithin988.github.io/dsa-mastery/systems/labs/linux/textlab.sh"

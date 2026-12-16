@@ -1,4 +1,4 @@
-# DSA Mastery Roadmap
+# Dry Run DSA Roadmap
 
 Goal: a person who finishes this series can recognise the pattern behind a new problem, derive the solution, state its complexity, and clear product-company interviews.
 

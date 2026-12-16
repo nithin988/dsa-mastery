@@ -1,4 +1,4 @@
-"""Systems Mastery S16: scaling building blocks."""
+"""Dry Run Systems S16: scaling building blocks."""
 import sysviz as v
 
 STACK_VIZ = v.figure(

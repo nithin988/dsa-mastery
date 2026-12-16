@@ -128,16 +128,16 @@ def plan_html():
     chip_html = "".join(f"<button type=\"button\">{html.escape(c)}</button>" for c in chips)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Study planner | DSA Mastery</title>
+<title>Study planner | Dry Run DSA</title>
 <meta name="description" content="{desc}"><meta name="theme-color" content="#0f172a">
-<meta property="og:type" content="website"><meta property="og:site_name" content="DSA Mastery"><meta property="og:title" content="Study planner | DSA Mastery">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dry Run DSA"><meta property="og:title" content="Study planner | Dry Run DSA">
 <meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE_URL}plan.html">
 <link rel="icon" href="{FAVICON}">
 <style>{CSS}</style></head>
 <body class="has-rail">
 <a class="skip" href="#content">Skip to content</a>
 {rail("plan")}
-<header class="bar"><div class="bar-in">{rail_button()}<a class="brand" href="dsa.html" aria-label="DSA Mastery home"><span class="logo" aria-hidden="true">DSA</span><b>DSA <span>Mastery</span></b></a>
+<header class="bar"><div class="bar-in">{rail_button()}<a class="brand" href="dsa.html" aria-label="Dry Run DSA home"><span class="logo" aria-hidden="true">{LOGO_SVG}</span><b>Dry Run <span>DSA</span></b></a>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="dsa.html">DSA topics</a>{icon("right")}<span class="cur">Study planner</span></nav>
 <button id="b-theme" class="iconbtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">{icon("theme")}</button></div></header>
 <main id="content" class="home planner">
@@ -166,7 +166,7 @@ def plan_html():
 </aside></div>
 <section aria-labelledby="h-plan"><h2 id="h-plan" class="sec-h">3. Your plan</h2><div id="plan-out" aria-live="polite"></div></section>
 </main>
-<footer class="site-foot"><span>DSA Mastery: free, open study sheets. Your plan and ticks are saved in this browser only.</span><span><a href="dsa.html">All DSA topics</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
+<footer class="site-foot"><span>DSA Dry Run: free, open study sheets. Your plan and ticks are saved in this browser only.</span><span><a href="dsa.html">All DSA topics</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
 <script>window.DSA_DATA={json.dumps(planner_data(), separators=(",", ":"))};</script>
 <script>(function(){{var IC={icons_json};
 {PLANNER_CORE}
@@ -210,17 +210,17 @@ def dsa_html():
     icons_json = json.dumps(ICONS, separators=(",", ":"))
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DSA Mastery: pattern-based data structures and algorithms</title>
+<title>Dry Run DSA: pattern-based data structures and algorithms</title>
 <meta name="description" content="{desc}"><meta name="theme-color" content="#0f172a">
-<meta property="og:type" content="website"><meta property="og:site_name" content="DSA Mastery"><meta property="og:title" content="DSA Mastery">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dry Run DSA"><meta property="og:title" content="Dry Run DSA">
 <meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE_URL}">
 <link rel="icon" href="{FAVICON}">
 <style>{CSS}</style></head>
 <body class="has-rail">
 <a class="skip" href="#content">Skip to content</a>
 {rail("dsa")}
-<header class="bar"><div class="bar-in">{rail_button()}<a class="brand" href="index.html" aria-label="Mastery home"><span class="logo" aria-hidden="true">{LOGO_SVG}</span><b>Mastery</b></a>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>{icon("right")}<span class="cur">DSA Mastery</span></nav><span style="margin-right:auto"></span>
+<header class="bar"><div class="bar-in">{rail_button()}<a class="brand" href="index.html" aria-label="Dry Run home"><span class="logo" aria-hidden="true">{LOGO_SVG}</span><b>Dry Run</b></a>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>{icon("right")}<span class="cur">Dry Run DSA</span></nav><span style="margin-right:auto"></span>
 <a class="btn" href="plan.html">{icon("cal")}<span class="t-long">Planner</span></a>
 <a class="btn" href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">{icon("ext")}<span class="t-long">GitHub</span></a>
 <button class="btn" data-share>{icon("share")}<span class="t-long">Share</span></button>
@@ -249,7 +249,7 @@ def dsa_html():
 {"".join(phases)}
 <p class="empty" id="empty" hidden>No topics match your search or filter.</p>
 </main>
-<footer class="site-foot"><span>DSA Mastery: free, open study sheets. Progress is saved in your browser only. <a href="https://github.com/nithin988/dsa-mastery/blob/main/ROADMAP.md">Roadmap</a></span><span><a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
+<footer class="site-foot"><span>DSA Dry Run: free, open study sheets. Progress is saved in your browser only. <a href="https://github.com/nithin988/dsa-mastery/blob/main/ROADMAP.md">Roadmap</a></span><span><a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
 <script>window.DSA_TOPICS={catalog_json()};</script>
 <script>(function(){{var IC={icons_json};
 {HOME_JS}

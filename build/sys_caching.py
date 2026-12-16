@@ -1,4 +1,4 @@
-"""Systems Mastery S17: caching and CDNs (deep version, real Redis, memcached and HTTP caching)."""
+"""Dry Run Systems S17: caching and CDNs (deep version, real Redis, memcached and HTTP caching)."""
 import sysviz as v
 from sys_caching_a import LESSONS_A
 from sys_caching_b import LESSONS_B

@@ -1,4 +1,4 @@
-"""Systems Mastery S06: Git in teams and recovery."""
+"""Dry Run Systems S06: Git in teams and recovery."""
 import sysviz as v
 from sys_git_basics import GIT_PRE
 

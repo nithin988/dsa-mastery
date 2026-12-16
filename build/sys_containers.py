@@ -1,4 +1,4 @@
-"""Systems Mastery S08: containers and cloud basics (real Linux namespaces and limits as an ordinary user, image layers, a permission model)."""
+"""Dry Run Systems S08: containers and cloud basics (real Linux namespaces and limits as an ordinary user, image layers, a permission model)."""
 
 LESSONS = [
     dict(
@@ -222,7 +222,7 @@ MODULE = dict(
     labs=[],
     cases=[],
     cheat=[["namespace", "a private view: PID, network, mount, hostname, users"], ["cgroup / limit", "a ceiling on memory, CPU and processes"], ["container vs VM", "shares the host kernel vs runs its own kernel"], ["image layer", "an archive named by its content hash; shared between images"], ["build cache", "a changed step invalidates every step after it: order by how often things change"], ["multi-stage build", "build in a fat stage, ship only artefacts"], ["zone / region", "data centre failure domain / geographic area"], ["IAM", "default deny; allow is specific; explicit deny wins; least privilege; roles over keys"]],
-    interview_intro="Reference module behind the Systems Mastery chapter on containers and the cloud.",
+    interview_intro="Reference module behind the Dry Run Systems chapter on containers and the cloud.",
     interview=[],
     selftest=[("What gives a container its own process tree?", "A PID namespace.")],
     recall=[["container", "process + namespaces + limits + image"]],

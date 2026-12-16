@@ -1,4 +1,4 @@
-"""Systems Mastery S21: search, blob storage and specialised stores (inverted index, object storage, time series, geospatial)."""
+"""Dry Run Systems S21: search, blob storage and specialised stores (inverted index, object storage, time series, geospatial)."""
 from sys_special_a import LESSONS_A
 from sys_special_b import LESSONS_B, TAIL
 

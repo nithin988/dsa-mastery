@@ -1,4 +1,4 @@
-"""Renderer for Systems Mastery modules (Linux, Git, troubleshooting, system design).
+"""Renderer for Dry Run Systems modules (Linux, Git, troubleshooting, system design).
 
 A module is a dict (see build/sys_linux_shell.py). Commands marked run (the default) have their output recorded
 from a real Debian container by verify/sys_record.py and stored in build/sys_outputs.json; the build fails if a
@@ -313,17 +313,17 @@ def render_module(m):
 
 PAGE_SYS = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | Systems Mastery</title>
+<title>{title} | Dry Run Systems</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0f172a">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Systems Mastery"><meta property="og:title" content="{title}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Dry Run Systems"><meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
 <link rel="icon" href="{favicon}">
 <style>{css}</style></head>
 <body class="has-rail" data-file="{fname}" data-topic="{mid}" data-store="sys-progress" data-last="sys-last" data-word="done">
 <a class="skip" href="#content">Skip to content</a>
 {rail}
-<header class="bar"><div class="bar-in">{rail_btn}<a class="brand" href="../systems.html" aria-label="Systems Mastery home"><span class="logo" aria-hidden="true">SYS</span><b>Systems <span>Mastery</span></b></a>
+<header class="bar"><div class="bar-in">{rail_btn}<a class="brand" href="../systems.html" aria-label="Dry Run Systems home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor" class="lg-bg"/><path d="M6 17h4v-4h4V9h4" fill="none" stroke="var(--logo-fg,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="9" r="1.7" fill="#2dd4bf"/></svg></span><b>Dry Run <span>Systems</span></b></a>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../systems.html">Systems modules</a>{i_right}<span class="cur">{num} · {short}</span></nav>
 <span class="vpos" id="vpos" aria-live="polite"></span><span class="prog" id="prog" aria-live="polite"></span>
 <span class="menu"><button id="b-topics" class="btn" aria-haspopup="true" aria-expanded="false" aria-controls="topics-panel">{i_menu}<span class="t-long">All modules</span></button>
@@ -336,7 +336,7 @@ PAGE_SYS = """<!DOCTYPE html>
 <div class="wrap has-track">{side}<main id="content">{chips}
 {body}
 </main><aside class="track" id="track" aria-label="Module progress"></aside></div>
-<footer class="site-foot"><span>Systems Mastery: free, open study sheets. Progress is saved in your browser only.</span><span><a href="../systems.html">All Systems modules</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
+<footer class="site-foot"><span>Systems Dry Run: free, open study sheets. Progress is saved in your browser only.</span><span><a href="../systems.html">All Systems modules</a> · <a href="https://github.com/nithin988/dsa-mastery" target="_blank" rel="noopener">GitHub</a></span></footer>
 <script>window.DSA_TOPICS={cat};</script>
 <script>{js}</script>
 </body></html>

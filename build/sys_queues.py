@@ -1,4 +1,4 @@
-"""Systems Mastery S20: queues, streams and asynchronous work (real Redis and PostgreSQL)."""
+"""Dry Run Systems S20: queues, streams and asynchronous work (real Redis and PostgreSQL)."""
 from sys_queues_a import LESSONS_A
 from sys_queues_b import LESSONS_B
 

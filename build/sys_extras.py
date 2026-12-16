@@ -1,4 +1,4 @@
-"""Systems Mastery S29: media, autocomplete and booking (reference module behind the video, autocomplete, and booking and payments pages)."""
+"""Dry Run Systems S29: media, autocomplete and booking (reference module behind the video, autocomplete, and booking and payments pages)."""
 import sysviz as v
 
 PG = r'''export EX=$HOME/ex PGB=$(ls -d /usr/lib/postgresql/*/bin | head -1); export PATH=$PGB:$PATH

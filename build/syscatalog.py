@@ -1,4 +1,4 @@
-"""Catalog of the Systems Mastery course: tracks and modules (live or planned).
+"""Catalog of the Dry Run Systems course: tracks and modules (live or planned).
 
 A module is live when its content module (the name in the last column) exists and defines MODULE.
 Order here is the learning order. See docs/COURSE2_PLAN.md.
